@@ -1,0 +1,9 @@
+[package]
+name = "chuwi-minibook-tablet-mode"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+color-eyre = "0.6"
+input-linux = "0.7.1"
+libc = "0.2.181"
