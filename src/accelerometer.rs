@@ -1,4 +1,5 @@
 use color_eyre::eyre::Result;
+use log::{debug, trace};
 use std::{
     f64::consts::PI,
     fs::{self, OpenOptions},

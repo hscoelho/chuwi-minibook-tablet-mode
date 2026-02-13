@@ -3,6 +3,7 @@ use input_linux::{
     EventKind, EventTime, InputEvent, InputId, SwitchKind, SynchronizeKind, UInputHandle,
     sys::BUS_VIRTUAL,
 };
+use log::debug;
 use std::{
     fs::{File, OpenOptions},
     os::unix::fs::OpenOptionsExt,
@@ -10,7 +11,7 @@ use std::{
     time::Duration,
 };
 
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub enum Mode {
     Laptop,
     Tablet,
@@ -49,6 +50,10 @@ impl TabletModeManager {
             Mode::Laptop => 0,
             Mode::Tablet => 1,
         };
+        debug!(
+            "Setting mode {}",
+            if value == 1 { "tablet " } else { "laptop" }
+        );
 
         let sw_ev = InputEvent {
             time: EventTime::default(),
